@@ -1,4 +1,4 @@
-import { imageApis, imageJsonApis } from '@/config'
+import { IMAGE_APIS, IMAGE_JSON_APIS } from '@/config'
 
 type ImageSource = { kind: 'direct' | 'json'; api: string }
 
@@ -18,7 +18,7 @@ function findImageUrl(value: unknown): string | null {
           return item
         }
       } catch {
-        // A non-URL string may be ordinary JSON metadata.
+        // 非 URL 字符串可能只是普通的 JSON 元数据
       }
     } else if (Array.isArray(item)) {
       queue.push(...item)
@@ -38,8 +38,8 @@ function withCacheBuster(api: string): string {
 
 function buildImageSources(): ImageSource[] {
   return [
-    ...imageApis.map((api) => ({ kind: 'direct' as const, api })),
-    ...imageJsonApis.map((api) => ({ kind: 'json' as const, api })),
+    ...IMAGE_APIS.map((api) => ({ kind: 'direct' as const, api })),
+    ...IMAGE_JSON_APIS.map((api) => ({ kind: 'json' as const, api })),
   ]
 }
 
@@ -75,7 +75,7 @@ async function resolveJsonImageUrl(api: string, signal: AbortSignal, timeoutMs: 
   }
 }
 
-// Each source is drawn at most once per round. Image validation happens in the viewer with new Image().
+// 每轮每个图片源最多抽取一次, 查看器通过 new Image() 验证图片
 export async function* randomCandidateImageUrlsForRound(
   signal: AbortSignal,
   deadline = Number.POSITIVE_INFINITY,

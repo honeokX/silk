@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { site } from '@/config'
+import { SITE } from '@/config'
 import { randomCandidateImageUrlsForRound } from '@/lib/image-source'
 
 type ViewerStatus = 'loading-first' | 'loading-next' | 'ready' | 'error-first' | 'error-next'
@@ -15,7 +15,7 @@ function preloadImage(url: string, signal: AbortSignal, timeoutMs: number): Prom
     const image = new Image()
     imageUrls.set(image, url)
     image.className = 'stage-image'
-    image.alt = site.title
+    image.alt = SITE.title
     image.decoding = 'async'
 
     const cleanup = () => {
@@ -98,7 +98,7 @@ export default function ImageViewer() {
       const host = imageHostRef.current
       if (!host) return
 
-      // Reuse the validated <img>; a second request to a random API could return a different image.
+      // 复用已验证的 <img> 元素，因为再次请求随机图片 API 可能返回另一张图片。
       host.appendChild(image)
       displayedRef.current?.remove()
       displayedRef.current = image
